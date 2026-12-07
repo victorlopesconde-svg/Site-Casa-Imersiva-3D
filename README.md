@@ -2,9 +2,9 @@
 
 Experiência web em 3D: um apartamento moderno que você percorre rolando a página. A câmera acompanha o scroll por uma sequência de paradas, e um painel permite ajustar câmera, luz e materiais em tempo real.
 
-[▶ Assistir à demonstração (vídeo)](docs/demo.mp4)
+<video src="https://github.com/victorlopesconde-svg/Site-Casa-Imersiva-3D/raw/main/docs/demo.mp4" controls muted loop playsinline width="100%"></video>
 
-<!-- Para o vídeo tocar aqui dentro: edite este README no github.com, arraste docs/demo.mp4 para este ponto e apague o link acima. -->
+> Se o vídeo não carregar, [assista aqui](docs/demo.mp4).
 
 ## Stack
 
