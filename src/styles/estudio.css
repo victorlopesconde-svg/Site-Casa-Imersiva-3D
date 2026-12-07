@@ -1,0 +1,179 @@
+/* Estúdio 3D: layout do HUD sobre o canvas. Tokens vêm de tokens.css. */
+
+html { overflow-x: hidden; }
+body { min-height: 100%; }
+
+/* Hero: a seção é alta (o scroll do trajeto); o palco fica grudado no topo. */
+.hero { position: relative; }
+.hero__palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.estudio { position: absolute; inset: 0; }
+.estudio canvas { display: block; touch-action: none; }
+
+/* ---------- HUD base ---------- */
+.hud {
+  position: absolute;
+  z-index: 10;
+  width: min(340px, calc(100vw - 32px));
+  border: 1px solid var(--border);
+}
+.hud dl, .hud dd, .hud ul, .hud p, .hud h1 { margin: 0; }
+.hud dd, .hud h1 { padding: 0; }
+
+.hud--info { top: 16px; left: 16px; }
+.hud__sobretitulo { color: var(--text-muted); margin-bottom: var(--space-2); }
+.hud__titulo { font-weight: var(--weight-display); }
+.hud__definicoes { flex-direction: column; gap: var(--space-3); }
+.hud__definicoes dt { margin-bottom: 6px; color: var(--accent); }
+.hud__definicoes dd { color: var(--text); }
+
+.hud--camera { bottom: 16px; left: 16px; transition: border-color var(--dur-base); }
+.hud--camera.is-ativo { border-color: var(--accent); }
+.hud__cabecalho { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.hud .pill { border: 0; cursor: pointer; font-size: 12px; }
+
+.hud__teclas { list-style: none; padding: 0 var(--space-3) var(--space-3) !important; display: grid; gap: 6px; }
+.hud__teclas li { display: grid; grid-template-columns: 112px 1fr; align-items: center; gap: var(--space-2); }
+.hud__keys { display: flex; gap: 3px; flex-wrap: wrap; }
+.hud__dica { color: var(--text-muted); }
+.hud__teclas .hud__dica { display: block; margin-top: 4px; }
+
+kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: var(--radius-xs);
+  background: var(--surface-2);
+  color: var(--text);
+  font: var(--weight-medium) 11px/1 var(--font-sans);
+  transition: background-color .12s, color .12s;
+}
+kbd.is-apertada { background: var(--accent); color: var(--text-inverse); }
+.pill--accent kbd { background: var(--accent-hover); color: var(--text-inverse); }
+
+.hud__valores {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px var(--space-3);
+  border-top: 1px solid var(--border);
+  font: 12px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.hud__valores dt { color: var(--text-muted); align-self: center; }
+.hud__valores dd { font-variant-numeric: tabular-nums; }
+
+/* ---------- Aviso ---------- */
+.aviso {
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  bottom: 24px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--color-olive-ink);
+  color: var(--text-inverse);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 8px);
+  transition: opacity var(--dur-base) var(--ease-out-quad), transform var(--dur-medium) var(--ease-out-expo);
+}
+.aviso.is-visivel { opacity: 1; transform: translate(-50%, 0); }
+
+/* Telas estreitas: o card de explicação some para não cobrir o canvas. */
+@media (max-width: 1023px) {
+  .hud--info { display: none; }
+}
+@media (max-height: 760px) and (min-width: 1024px) {
+  .hud--info .hud__definicoes { display: none; }
+}
+
+/* ---------- Trajeto (scroll) ---------- */
+/* No trajeto o dedo precisa rolar a página, não girar a câmera. O OrbitControls
+   escreve touch-action: none direto no canvas, por isso o !important. */
+.estudio.is-trajeto canvas { touch-action: pan-y !important; }
+
+.hud--trajeto {
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(380px, calc(100vw - 32px));
+  transition: border-color var(--dur-base);
+}
+.hud--trajeto.is-ativo { border-color: var(--accent); }
+.hud__contador { color: var(--text-muted); margin-left: 6px; font-variant-numeric: tabular-nums; }
+.hud__trilho { padding-top: 0; display: grid; gap: var(--space-3); }
+
+.trilho {
+  position: relative;
+  height: 2px;
+  margin: 8px 6px 0;
+  background: var(--surface-2);
+}
+.trilho::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--progresso) * 100%);
+  background: var(--accent);
+}
+.trilho__ponto {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 2px solid var(--surface-2);
+  border-radius: 50%;
+  background: var(--surface);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition: all var(--dur-base);
+}
+.trilho__ponto:hover, .trilho__ponto:focus-visible { border-color: var(--accent); }
+.trilho__ponto.is-atual { border-color: var(--accent); background: var(--accent); }
+
+/* O aviso sobe para não cobrir a barra do trajeto. */
+.aviso { bottom: 150px; }
+
+/* Em telas largas, a barra do trajeto e o painel da câmera não se tocam;
+   em telas estreitas, a câmera dá lugar ao trajeto. */
+@media (max-width: 1023px) {
+  .hud--camera { display: none; }
+}
+
+/* ---------- Abertura da hero (título em partículas) ---------- */
+.abertura {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  /* Véu escuro e suave atrás do título, para ele ler sobre qualquer cômodo. */
+  background: radial-gradient(ellipse 70% 55% at 50% 50%, rgb(26 30 14 / 0.62), rgb(26 30 14 / 0.28) 70%, rgb(26 30 14 / 0.12));
+  will-change: opacity, transform;
+}
+.abertura__titulo {
+  width: 100%;
+  height: min(42vh, 360px);
+  margin: 0;
+  font-weight: inherit;
+}
+.abertura__dica {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  margin: 0;
+  transform: translateX(-50%);
+  color: var(--color-cream);
+  letter-spacing: 0.08em;
+  opacity: 0.8;
+  animation: abertura-dica 2.4s var(--ease-out-quad) infinite;
+  pointer-events: none;
+}
+@keyframes abertura-dica {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .abertura__dica { animation: none; }
+}

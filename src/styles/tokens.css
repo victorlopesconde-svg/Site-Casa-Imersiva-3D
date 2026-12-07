@@ -1,0 +1,320 @@
+/* =============================================================
+   Site Casa — Design tokens
+   Extraído de: Primeiro site Astro/gullible-group/site_inspiration
+   Estética: editorial, natural, plana (sem sombras), tons oliva/areia.
+   ============================================================= */
+
+/* ---------- Fontes ----------
+   Display: PP Fragment (Glare, variável) é fonte comercial da Pangram Pangram.
+   Só use o arquivo se tiver licença. Alternativas gratuitas com o mesmo
+   espírito (serifa fina, contraste alto): "Instrument Serif", "Fraunces" (wght 200–300),
+   "Newsreader" (wght 200–300). Texto: Inter 400/500 (gratuita). */
+
+:root {
+  /* ---------- Cores: base ---------- */
+  --color-sand: #f5eee9;          /* fundo da página */
+  --color-cream: #fbf8f6;         /* superfícies claras (cards, banners, pills) */
+  --color-stone: #e3e1d4;         /* superfície secundária, bordas, placeholder de mídia */
+  --color-stone-strong: #d9d6c5;  /* hover/focus em superfícies stone */
+  --color-muted: #a5a593;         /* texto secundário, estados inativos */
+
+  /* ---------- Cores: marca ---------- */
+  --color-olive-ink: #373f1d;     /* texto principal */
+  --color-olive: #5c6e21;         /* cor de ação / accent (links, hover, toggles ativos) */
+  --color-olive-dark: #48561a;    /* hover da cor de ação */
+  --color-olive-soft: #788843;    /* apoio */
+  --color-ochre: #8f8500;         /* detalhe decorativo */
+  --color-forest: #00443b;        /* detalhe decorativo, verde profundo */
+
+  /* ---------- Cores: feedback ---------- */
+  --color-error: #c40000;
+
+  /* ---------- Papéis semânticos ---------- */
+  --bg: var(--color-sand);
+  --surface: var(--color-cream);
+  --surface-2: var(--color-stone);
+  --text: var(--color-olive-ink);
+  --text-muted: var(--color-muted);
+  --text-inverse: var(--color-sand);
+  --accent: var(--color-olive);
+  --accent-hover: var(--color-olive-dark);
+  --border: var(--color-stone);
+  --overlay: #00000080;
+
+  /* ---------- Tipografia ---------- */
+  --font-display: "PP Fragment", "Instrument Serif", "Fraunces", Georgia, serif;
+  --font-sans: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  --weight-display-hero: 220;     /* títulos gigantes */
+  --weight-display: 310;          /* títulos de seção */
+  --weight-regular: 400;
+  --weight-medium: 500;
+
+  --tracking-tight: -0.02em;      /* display e botões */
+  --tracking-body: -0.01em;       /* padrão do body */
+
+  /* ---------- Espaçamento ----------
+     px para microespaços de componente; rem (escala fluida) para layout. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 1.6rem;   /* gutter / padding padrão */
+  --space-5: 2.2rem;
+  --space-6: 3.2rem;
+  --space-7: 4rem;
+  --space-8: 5.2rem;
+  --space-9: 8rem;     /* respiro entre seções (mobile) */
+  --space-10: 10rem;
+  --space-11: 12rem;   /* respiro entre seções (desktop) */
+
+  /* ---------- Grid ---------- */
+  --grid-columns: 4;
+  --grid-gap: 1.6rem;
+  --container-margin: 3.2rem;     /* total (1.6rem de cada lado) */
+
+  /* ---------- Raios ---------- */
+  --radius-xs: 2px;     /* botões, pills */
+  --radius-sm: 4px;     /* cards, banners, inputs */
+  --radius-md: 12px;    /* pill em hover/ativo */
+  --radius-lg: 24px;    /* pill arredondada */
+  --radius-full: 50%;
+
+  /* ---------- Movimento ---------- */
+  --ease-out-expo: cubic-bezier(.19, 1, .22, 1);      /* revelações, transforms */
+  --ease-out-quad: cubic-bezier(.25, .46, .45, .94);  /* header, opacidade */
+  --ease-out-quart: cubic-bezier(.165, .84, .44, 1);  /* painéis, drawers */
+  --ease-in-out: cubic-bezier(.77, 0, .175, 1);       /* transições de página */
+
+  --dur-fast: .2s;
+  --dur-base: .3s;     /* cor, fundo, borda */
+  --dur-medium: .4s;
+  --dur-slow: .6s;
+  --dur-reveal: 1.6s;  /* entrada de títulos letra a letra */
+
+  /* ---------- Escala fluida ----------
+     <1024px: 1rem = 10px fixo.
+     ≥1024px: 1rem = 10px num viewport de 1440 (escala com a largura).
+     ≥1920px: 1rem = 10px num viewport de 1920. */
+  --size: 1440;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --grid-columns: 12;
+  }
+}
+
+@media (min-width: 1920px) {
+  :root {
+    --size: 1920;
+    --grid-gap: 2.4rem;
+    --container-margin: 4.8rem;
+  }
+}
+
+/* =============================================================
+   Base
+   ============================================================= */
+
+html {
+  font-size: 10px;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+@media (min-width: 1024px) {
+  html { font-size: calc(10 * 100vw / var(--size)); }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: var(--weight-regular) 16px/1.25 var(--font-sans);
+  letter-spacing: var(--tracking-body);
+}
+
+a { color: inherit; text-decoration: none; transition: color var(--dur-base); }
+a:hover, a:focus-visible { color: var(--accent); }
+
+/* =============================================================
+   Tipografia — escala
+   Display em rem (escala com o viewport); texto em px (fixo).
+   ============================================================= */
+
+/* Hero gigante, caixa alta, entra letra a letra */
+.t-hero {
+  font: var(--weight-display-hero) 5.2rem/.9 var(--font-display);
+  letter-spacing: var(--tracking-tight);
+  text-transform: uppercase;
+}
+@media (max-width: 390px) { .t-hero { font-size: clamp(3rem, 12.5vw, 5.2rem); } }
+@media (min-width: 1024px) { .t-hero { font-size: 12rem; } }
+@media (min-width: 1920px) { .t-hero { font-size: 16rem; } }
+
+.t-h1 { font: var(--weight-display-hero) 4.8rem/1.1 var(--font-display); letter-spacing: var(--tracking-tight); }
+@media (min-width: 1024px) { .t-h1 { font-size: 8.8rem; line-height: 1.05; } }
+
+.t-h2 { font: var(--weight-display) 2.4rem/1.1 var(--font-display); }
+@media (min-width: 1024px) { .t-h2 { font-size: 4.8rem; } }
+
+/* Título de seção (o mais usado) */
+.t-title { font: var(--weight-display) 28px/1.15 var(--font-display); letter-spacing: 0; }
+@media (min-width: 1024px) { .t-title { font-size: 32px; } }
+
+.t-subtitle { font: var(--weight-display) 18px/1.2 var(--font-display); }
+@media (min-width: 1024px) { .t-subtitle { font-size: 20px; } }
+
+.t-body    { font: var(--weight-regular) 16px/1.25 var(--font-sans); letter-spacing: var(--tracking-body); }
+.t-small   { font: var(--weight-regular) 14px/1.25 var(--font-sans); letter-spacing: var(--tracking-body); }
+
+/* Rótulos: sobretítulos, nav, botões. Sempre caixa alta */
+.t-label   { font: var(--weight-medium) 14px/1 var(--font-sans); letter-spacing: var(--tracking-body); text-transform: uppercase; }
+.t-caption { font: var(--weight-medium) 12px/1 var(--font-sans); letter-spacing: var(--tracking-body); text-transform: uppercase; }
+.t-micro   { font: var(--weight-medium) 10px/1.3 var(--font-sans); }
+
+/* =============================================================
+   Layout
+   ============================================================= */
+
+.container {
+  width: calc(100% - var(--container-margin));
+  margin-inline: auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), 1fr);
+  column-gap: var(--grid-gap);
+}
+
+.section { padding-block: var(--space-9); }
+@media (min-width: 1024px) { .section { padding-block: var(--space-11); } }
+
+/* =============================================================
+   Componentes
+   ============================================================= */
+
+/* Botão "pill": ícone quadrado + rótulo em blocos separados, raio 2px.
+   Hover: fundo vira oliva e o raio do ícone arredonda para 12px. */
+.btn {
+  display: inline-flex;
+  gap: 4px;
+  width: fit-content;
+  color: var(--text);
+  font: var(--weight-medium) 14px/1 var(--font-sans);
+  letter-spacing: var(--tracking-tight);
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+.btn__icon, .btn__label {
+  display: inline-flex;
+  place-items: center;
+  place-content: center;
+  height: 24px;
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  transition: all var(--dur-base);
+}
+.btn__icon { aspect-ratio: 1; width: 30px; }
+.btn__icon svg { fill: currentColor; }
+.btn__label { padding: 4px 8px; white-space: nowrap; }
+.btn:hover .btn__icon, .btn:hover .btn__label,
+.btn:focus-visible .btn__icon, .btn:focus-visible .btn__label {
+  background: var(--accent-hover);
+  color: var(--text-inverse);
+}
+.btn:hover .btn__icon, .btn:focus-visible .btn__icon { border-radius: var(--radius-md); }
+.btn--stone .btn__icon, .btn--stone .btn__label { background: var(--surface-2); }
+.btn--stone:hover .btn__icon, .btn--stone:hover .btn__label { background: var(--accent); }
+.btn--outline .btn__icon, .btn--outline .btn__label { background: transparent; border: 1px solid var(--surface); }
+.btn--outline:hover .btn__icon, .btn--outline:hover .btn__label { background: var(--surface); color: var(--text); }
+.btn[disabled] { opacity: .5; pointer-events: none; }
+
+/* Pill / tag / filtro */
+.pill {
+  display: inline-flex;
+  place-items: center;
+  place-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 4px 8px;
+  border-radius: var(--radius-xs);
+  color: var(--text);
+  font: var(--weight-medium) 14px/1 var(--font-sans);
+  letter-spacing: var(--tracking-tight);
+  white-space: nowrap;
+  transition: all var(--dur-base);
+}
+.pill--cream { background: var(--surface); }
+.pill--stone { background: var(--surface-2); }
+.pill--accent { background: var(--accent); color: var(--surface); }
+.pill--round { border-radius: var(--radius-lg); padding: 8px; }
+button.pill:hover, a.pill:hover, .pill.is-active {
+  background: var(--accent);
+  color: var(--text-inverse);
+  border-radius: var(--radius-md);
+}
+
+/* Card */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.card__body { padding: var(--space-3); }
+.card__footer { padding: var(--space-3); border-top: 1px solid var(--border); display: flex; gap: 4px; }
+
+/* Mídia: placeholder stone enquanto carrega */
+.media { background: var(--surface-2); overflow: hidden; }
+.media img, .media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Header: transparente sobre o hero, vira fixo com fundo sand ao rolar */
+.site-header {
+  position: absolute; inset: 0 0 auto;
+  z-index: 100;
+  padding-block: 4px;
+  transition: transform var(--dur-base) var(--ease-out-quad), background-color .15s var(--ease-out-quad);
+}
+@media (min-width: 1024px) { .site-header { padding-top: var(--space-4); } }
+.site-header.is-scrolled { position: fixed; background: var(--bg); padding-block: 12px; }
+.site-header.is-hidden { transform: translateY(-100%); }
+.site-header--light:not(.is-scrolled) { color: var(--text-inverse); }
+
+/* Faixa decorativa em três tons (assinatura visual em listras horizontais) */
+.stripe {
+  height: 12px;
+  background: linear-gradient(var(--color-olive) 0 33.33%, var(--color-forest) 33.33% 66.66%, transparent 66.66%);
+  pointer-events: none;
+}
+
+/* Toggle */
+.toggle { display: grid; width: 28px; height: 16px; padding: 2px; border-radius: 14px; background: var(--surface-2); transition: background-color var(--dur-base); }
+.toggle__handle { width: 12px; height: 12px; border-radius: 50%; background: var(--text-muted); transition: all var(--dur-base); }
+.toggle:has(input:checked) { background: var(--accent); }
+.toggle:has(input:checked) .toggle__handle { background: var(--surface); transform: translateX(12px); }
+
+/* =============================================================
+   Movimento: revelação de título letra a letra
+   Envolva cada palavra em .reveal__word e cada letra em .reveal__char.
+   Adicione .is-in no container quando entrar na tela.
+   ============================================================= */
+
+.reveal__word { display: inline-block; overflow: hidden; white-space: nowrap; padding-bottom: .05ch; }
+.reveal__char {
+  display: inline-block;
+  filter: blur(5px);
+  transform: translateY(100%);
+  transition: filter var(--dur-reveal) var(--ease-out-expo), transform var(--dur-reveal) var(--ease-out-expo);
+  transition-delay: calc(var(--i, 0) * 50ms);  /* defina --i por letra */
+}
+.is-in .reveal__char { filter: none; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal__char { filter: none; transform: none; transition: none; }
+}

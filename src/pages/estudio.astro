@@ -1,0 +1,46 @@
+---
+/**
+ * /estudio: canvas didático de Câmera, Luz e Material.
+ * client:only="react" porque WebGL, teclado e clipboard só existem no navegador
+ * (não há o que renderizar no servidor).
+ */
+import Estudio from '../components/estudio/Estudio';
+import AberturaHero from '../components/AberturaHero';
+import { ROLAGEM_POR_TRECHO, TRAJETO } from '../components/estudio/config';
+import '../styles/tokens.css';
+import '../styles/estudio.css';
+
+// Altura da hero em telas: uma tela para a vista final + ROLAGEM_POR_TRECHO
+// telas para cada trecho entre paradas. É esse espaço que o scroll percorre.
+const alturaHero = ((TRAJETO.length - 1) * ROLAGEM_POR_TRECHO + 1) * 100;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>O Apartamento da sua Vida</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,200..400&family=Inter:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!--
+      HERO: seção alta com o palco "grudado" (sticky) no topo da tela.
+      Enquanto ela passa, o scroll conduz a câmera pelo apartamento.
+    -->
+    <section class="hero" data-trajeto style={`height: ${alturaHero}vh`}>
+      <div class="hero__palco">
+        <Estudio client:only="react" />
+        <AberturaHero client:only="react" titulo="O Apartamento da sua Vida" />
+      </div>
+    </section>
+
+    <!-- Próximas dobras entram aqui. -->
+  </body>
+</html>

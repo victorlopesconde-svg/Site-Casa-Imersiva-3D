@@ -22,3 +22,9 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# modelo 3D bruto (210 MB); a versão otimizada fica em public/models
+modelo3D/
+
+# gravações de tela brutas (use docs/demo.mp4, já comprimido)
+*.mov

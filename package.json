@@ -9,9 +9,24 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "modelo:otimizar": "gltf-transform optimize modelo3D/modern_apartment.glb public/models/apartamento.glb --compress draco --texture-compress webp --texture-size 1024"
   },
   "dependencies": {
-    "astro": "^7.4.0"
+    "@astrojs/react": "^7.1.0",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "astro": "^7.4.0",
+    "leva": "^0.10.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.186.1"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "^4.5.1",
+    "@types/three": "^0.186.0",
+    "typescript": "^7.0.2"
   }
 }
